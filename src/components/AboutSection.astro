@@ -1,40 +1,98 @@
-<section id="about" class="about">
-  <div class="container" data-aos="fade-up">
-    <div class="section-title" style="margin-bottom: 20px;">
-      <h2>About</h2>
-      <p style="line-height: 30px;">
-        I am a Java Fullstack Developer and <strong>Technical Referent</strong> currently working at <a href="https://www.cgi.com/maroc/fr-fr" target="_blank" rel="noopener noreferrer">CGI</a>. I hold a Master's degree in Data Science and Intelligent Systems from the Faculty of Science and Technology of Fes (FSTF), and I help build reliable web applications with a strong focus on backend quality, fullstack delivery, and maintainable solutions.
-      </p>
+<section id="about" aria-labelledby="about-heading">
+  <div class="about-layout">
+    <div class="portrait">
+      <img src="/assets/img/achraf-960.webp"
+        srcset="/assets/img/achraf-512.webp 512w, /assets/img/achraf-960.webp 960w"
+        sizes="(max-width: 820px) min(58vw, 245px), 380px"
+        alt="Achraf Zaim" width="960" height="960" loading="lazy" decoding="async" />
     </div>
-
-    <div class="row align-items-center">
-      <div class="col-lg-4" style="padding-bottom: 15px;">
-        <img src="/assets/img/profile.jpg" class="img-fluid" alt="Zaim Achraf portrait" loading="lazy" decoding="async" width="1024" height="1536" />
-      </div>
-      <div class="col-lg-8 pt-4 pt-lg-0 content">
-        <h3 style="margin-bottom: 15px; margin-top: 15px;">Java Fullstack Developer for reliable web products.</h3>
-        <div class="row">
-          <div class="col-lg-6">
-            <ul>
-              <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>05 January 2000</span></li>
-              <li><i class="bi bi-chevron-right"></i> <strong>Medium:</strong> <span><a href="https://medium.com/@achraf.zaime" target="_blank" rel="noopener noreferrer">Achraf Zaim</a></span></li>
-              <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+212-0708276748</span></li>
-            </ul>
-          </div>
-          <div class="col-lg-6">
-            <ul>
-              <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Casablanca, Morocco</span></li>
-              <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Master</span></li>
-              <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>achraf.zaime@gmail.com</span></li>
-            </ul>
-          </div>
-        </div>
-        <p style="line-height: 30px;">
-          I support clients and teams on fullstack web development projects, especially when they need a developer who can understand an existing codebase, deliver features cleanly, and keep quality high over time. <br />
-          My main focus is Java and Spring Boot development, with solid experience in web platforms, structured delivery, and technical problem-solving. <br />
-          For freelance work, I can help with backend development, fullstack feature implementation, bug fixing, codebase improvement, and technical guidance on product-oriented applications.
-        </p>
+    <div class="bio">
+      <h2 id="about-heading"><span aria-hidden="true">&gt;_</span> About me</h2>
+      <p class="intro">
+        I’m Achraf, a <strong>Java Technical Referent</strong> and software engineer at
+        <a href="https://www.cgi.com/maroc/fr-fr" target="_blank" rel="noopener noreferrer">CGI</a>.
+      </p>
+      <p>
+        I design and build billing features in Java and Spring Batch. I work with developers
+        to assess the impact of changes, review code and resolve critical production incidents.
+        I also tune Oracle queries and refactor legacy code.
+      </p>
+      <p>
+        I use Python to automate regression tests and monitor batch jobs. I’ve also built
+        custom GitHub Copilot agents that help developers plan changes, review code and
+        investigate failures using logs and source code.
+      </p>
+      <p>
+        Outside work, I explore distributed systems through projects like
+        <a href="https://github.com/ZaimAchraf/BinWatcher" target="_blank" rel="noopener noreferrer">BinWatcher</a>,
+        a simulation built with Spring Boot and Apache Kafka.
+      </p>
+      <div class="about-links">
+        <a href="#resume" class="scrollto">Experience <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        <a href="https://medium.com/@achraf.zaime" target="_blank" rel="noopener noreferrer">My writing <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  #about {
+    --ice: #89c7ff;
+    color: #b5c3d2;
+    background: radial-gradient(ellipse at 18% 50%, #152a3e, transparent 53%), #0c1015;
+    border-top: 1px solid #89c7ff26;
+    padding-inline: 6vw;
+  }
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: clamp(42px, 7vw, 108px);
+    max-width: 1160px;
+    margin: auto;
+  }
+  .portrait {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 380px);
+    justify-self: center;
+  }
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: -28px 24% 24% -28px;
+    background: radial-gradient(#89c7ff72 1px, transparent 1.5px) 0 0 / 15px 15px;
+    z-index: -1;
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+    box-shadow: 12px 12px #112130, 12px 12px 0 1px #89c7ff69;
+  }
+  h2 {
+    font: 700 clamp(34px, 4vw, 52px)/1.15 'Poppins', sans-serif;
+    letter-spacing: -.04em;
+    color: #f7faff;
+    margin: 0 0 22px;
+  }
+  h2 span { font: 500 .68em 'Cascadia Code', Consolas, monospace; color: var(--ice); }
+  p { font: 400 clamp(16px, 1.18vw, 18px)/1.72 'Open Sans', sans-serif; margin: 0 0 16px; }
+  .intro { font-size: clamp(19px, 1.6vw, 23px); color: #e0ebf7; line-height: 1.5; }
+  strong { color: #f7faff; }
+  a { color: var(--ice); text-underline-offset: 4px; }
+  a:hover, a:focus-visible { color: white; text-decoration: underline; }
+  .about-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 22px; }
+  .about-links a { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; font-weight: 600; }
+  @media (min-width: 992px) {
+    /* Extend the background behind the fixed navigation rail. */
+    #about { margin-left: -100px; padding-left: max(128px, 10vw); }
+  }
+  @media (max-width: 820px) {
+    .about-layout { grid-template-columns: 1fr; max-width: 600px; }
+    .portrait { width: min(58vw, 245px); }
+    .portrait::before { inset: -18px 24% 24% -18px; }
+    .about-links { gap: 18px; }
+  }
+</style>

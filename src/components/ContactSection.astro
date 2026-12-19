@@ -1,79 +1,78 @@
 ---
-const formEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? 'https://formspree.io/f/your-form-id';
-const formConfigured = !formEndpoint.endsWith('/your-form-id');
+import { socialLinks } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT?.trim();
+const email = socialLinks.find(link => link.label === 'Email')!.href;
+const profiles = socialLinks.filter(link => ['LinkedIn', 'GitHub'].includes(link.label));
 ---
 
-<section id="contact" class="contact">
-  <div class="container" data-aos="fade-up">
-    <div class="section-title">
-      <h2>Contact</h2>
-      <p>Tell me about your project, your current challenge, or the kind of help you need.</p>
-    </div>
-
-    <div class="row mt-4">
-      <div class="col-12">
-        {!formConfigured && (
-          <div class="alert alert-warning" role="alert">
-            Set <code>PUBLIC_FORMSPREE_ENDPOINT</code> in <code>.env</code> to activate the form service.
-          </div>
-        )}
-
-        <form action={formEndpoint} method="POST" class="php-email-form">
-          <div class="row">
-            <div class="col-md-6 form-group">
-              <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required />
-            </div>
-            <div class="col-md-6 form-group mt-3 mt-md-0">
-              <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required />
-            </div>
-          </div>
-          <div class="form-group mt-3">
-            <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required />
-          </div>
-          <div class="form-group mt-3">
-            <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
-          </div>
-          <input type="hidden" name="_subject" value="New portfolio contact message" />
-          <div class="text-center"><button type="submit">Send Message</button></div>
-        </form>
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="contact-layout">
+    <div>
+      <h2 id="contact-heading"><span aria-hidden="true">&gt;_</span> Contact</h2>
+      <p>Have a Java backend or technical leadership role in mind? I’d love to hear about your team and the problems you’re solving.</p>
+      <p>I’m based in Casablanca, Morocco. I prefer remote work and I’m open to relocating for the right opportunity.</p>
+      <address>
+        <a href={email}><i class="bi bi-envelope" aria-hidden="true"></i>{email.slice(7)}</a>
+        <a href="tel:+212708276748"><i class="bi bi-telephone" aria-hidden="true"></i>+212 7 08 27 67 48</a>
+      </address>
+      <div class="profiles">
+        {profiles.map(({href, icon, label}) => (
+          <a href={href} target="_blank" rel="noopener noreferrer"><i class={icon} aria-hidden="true"></i>{label}</a>
+        ))}
       </div>
     </div>
-
-    <div class="row g-4 mt-1 contact-cards">
-      <div class="col-md-6 col-xl-3">
-        <div class="contact-card">
-          <i class="principle bi bi-geo-alt"></i>
-          <h4>Location:</h4>
-          <p>Casablanca, Morocco</p>
+    {endpoint && !endpoint.endsWith('/your-form-id') && (
+      <form action={endpoint} method="POST">
+        <div class="pair">
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
         </div>
-      </div>
-
-      <div class="col-md-6 col-xl-3">
-        <div class="contact-card">
-          <i class="principle bi bi-envelope"></i>
-          <h4>Email:</h4>
-          <p><a href="mailto:achraf.zaime@gmail.com">achraf.zaime@gmail.com</a></p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-xl-3">
-        <div class="contact-card">
-          <i class="principle bi bi-share"></i>
-          <h4>Social Profiles:</h4>
-          <p>
-            <a href="https://www.linkedin.com/in/achraf-zaim-443936233/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-            <a href="https://github.com/ZaimAchraf" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-xl-3">
-        <div class="contact-card">
-          <i class="principle bi bi-phone"></i>
-          <h4>Call:</h4>
-          <p>+212 7-08276748</p>
-        </div>
-      </div>
-    </div>
+        <label>Subject<input name="subject" required /></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <input type="hidden" name="_subject" value="New portfolio contact message" />
+        <button type="submit">Send message <i class="bi bi-send" aria-hidden="true"></i></button>
+      </form>
+    )}
   </div>
 </section>
+
+<style>
+  #contact {
+    background: radial-gradient(ellipse at 20% 15%,#132538,transparent 55%),#0c1015;
+    border-top: 1px solid #89c7ff26;
+    padding-inline: 6vw;
+    color: #b5c3d2;
+  }
+  .contact-layout {
+    max-width: 1160px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(36px,6vw,88px);
+  }
+  h2 { color: #f7faff; font: 700 clamp(34px,4vw,52px)/1.15 'Poppins',sans-serif; letter-spacing: -.04em; margin: 0 0 28px; }
+  h2 span { font: 500 .68em 'Cascadia Code',Consolas,monospace; color: #89c7ff; }
+  p { line-height: 1.75; max-width: 50ch; }
+  address { display: grid; gap: 14px; margin: 28px 0 22px; }
+  .profiles { display: flex; flex-wrap: wrap; gap: 24px; }
+  a, button { display: inline-flex; align-items: center; gap: 12px; width: fit-content; font-weight: 600; }
+  a { color: #e1ecf8; overflow-wrap: anywhere; }
+  a i, a:hover { color: #89c7ff; }
+  a i { font-size: 19px; }
+  form, .pair { display: grid; gap: 18px; }
+  form { background: #111a24; border: 1px solid #89c7ff30; border-radius: 20px; padding: clamp(18px,3vw,34px); }
+  .pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  label { min-width: 0; color: #dce8f5; font-size: 14px; font-weight: 600; }
+  input, textarea {
+    display: block; width: 100%; margin-top: 7px; padding: 11px 13px; font: 400 16px/1.5 'Open Sans',sans-serif;
+    color: #f7faff; background: #0c131c; border: 1px solid #34475a; border-radius: 9px; color-scheme: dark;
+  }
+  input[type=hidden] { display: none; }
+  textarea { resize: vertical; min-height: 110px; }
+  button { border: 0; border-radius: 9px; padding: 12px 20px; color: #091622; background: #89c7ff; }
+  button:hover { background: #b2dcff; }
+  :focus-visible { outline: 2px solid #89c7ff; outline-offset: 3px; }
+  @media (max-width: 900px) { .contact-layout { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 540px) { .pair { grid-template-columns: minmax(0,1fr); } button { width: 100%; justify-content: center; } }
+</style>

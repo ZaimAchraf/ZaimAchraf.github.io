@@ -1,62 +1,104 @@
 ---
-import { portfolioFilters, portfolioProjects } from '../data/site';
-
-const categoryClassMap = {
-  client: 'filter-client',
-  showcase: 'filter-showcase',
-  starter: 'filter-starter',
-} as const;
+import { portfolioProjects, portfolioFilters } from '../data/site';
 ---
 
-<section id="portfolio" class="portfolio section-bg">
-  <div class="container" data-aos="fade-up">
-    <div class="section-title">
-      <h2>Portfolio</h2>
-      <p>
-        These projects are selected examples of my work, not the full list. Most of them are real client
-        applications, while others are engineering starters or a technical showcase project built to demonstrate
-        architecture, backend, and fullstack development skills. When available, you will find either a live
-        application link or a GitHub repository. For confidential internal systems, only selected visuals and project
-        summaries can be shared.
-      </p>
-    </div>
-
-    <div class="row">
-      <div class="col-lg-12 d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
-        <ul id="portfolio-flters">
-          {
-            portfolioFilters.map((filter, index) => (
-              <li data-filter={filter.value} class:list={[index === 0 && 'filter-active']}>{filter.label}</li>
-            ))
-          }
-        </ul>
+<section id="portfolio" aria-labelledby="portfolio-heading">
+  <div class="gallery">
+    <div class="heading">
+      <h2 id="portfolio-heading"><span aria-hidden="true">&gt;_</span> Portfolio</h2>
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        {portfolioFilters.map(({ label, value }) => (
+          <button type="button" data-category={value} aria-pressed={value === 'all'}>{label}</button>
+        ))}
       </div>
     </div>
-
-    <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="200">
-      {
-        portfolioProjects.map((project) => (
-          <div class:list={['col-lg-4', 'col-md-6', 'portfolio-item', categoryClassMap[project.category]]}>
-            <div class="portfolio-wrap">
-              <img src={project.cardImage} class="img-fluid" alt={project.title} loading="lazy" decoding="async" />
-              <div class="portfolio-info">
-                <h4>{project.cardTitle}</h4>
-                <p>{project.summary}</p>
-                <div class="portfolio-links">
-                  <a
-                    href={`/projects/${project.slug}`}
-                    class="portfolio-details-lightbox"
-                    data-glightbox="type: external"
-                    title={project.title}
-                  >
-                    <i class="bx bx-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
+    <div class="projects">
+      {portfolioProjects.map((project) => (
+        <a href={`/projects/${project.slug}/`} data-project={project.category} class:list={{featured: project.slug === 'binwatcher'}}>
+          <div class="copy">
+            <div class="label"><i class={`bi bi-${project.icon}`} aria-hidden="true"></i>{project.kind}</div>
+            <h3>{project.cardTitle}</h3>
+            <p>{project.summary}</p>
+            <div class="tags">{project.stack.slice(0, 3).map((tag) => <span>{tag}</span>)}</div>
+            <span class="open">View project <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
           </div>
-        ))
-      }
+          {project.slug === 'binwatcher' && (
+            <div class="flow" aria-hidden="true">
+              <svg viewBox="0 0 410 196" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M131 98H279M205 70V32H122M205 126v38H122M205 32h83M205 164h83" stroke-dasharray="5 4" />
+                <circle cx="205" cy="98" r="42" fill="#122940" stroke="#89c7ff38"/>
+                <circle cx="205" cy="98" r="31" fill="#19344e"/>
+                <text x="205" y="103">Kafka</text>
+                {['Sensors','Fill levels','Bins','Alerts','Assignments','Email'].map((name,i)=>(
+                  <g transform={`translate(${i<3?70:340},${32+i%3*66})`}>
+                    <rect x="-60" y="-19" width="120" height="38" rx="8" fill="#111d2a" stroke="#436788"/>
+                    <text y="5">{name}</text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          )}
+        </a>
+      ))}
     </div>
   </div>
 </section>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('#portfolio .filters');
+  if (filters) {
+    const buttons = filters.querySelectorAll('button');
+    const cards = document.querySelectorAll<HTMLElement>('#portfolio [data-project]');
+    filters.hidden = false;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      const category = button.dataset.category;
+      cards.forEach(card => card.hidden = category !== 'all' && category !== card.dataset.project);
+    }));
+  }
+</script>
+
+<style>
+  #portfolio {
+    --ice: #89c7ff;
+    background: radial-gradient(ellipse at 18% 26%,#132538,transparent 52%),#0c1015;
+    border-top: 1px solid #89c7ff26;
+    padding-inline: 6vw;
+    color: #b5c3d2;
+  }
+  .gallery { max-width: 1160px; margin: auto; }
+  .heading, .filters, .tags, .label, .open { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+  .heading { justify-content: space-between; gap: 22px; margin-bottom: 34px; }
+  h2,h3 { color: #f7faff; font-family: 'Poppins',sans-serif; margin: 0; }
+  h2 { font-size: clamp(34px,4vw,52px); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
+  h2 span { font: 500 .68em 'Cascadia Code',Consolas,monospace; color: var(--ice); }
+  button { background: #111a24; color: #cee0ef; border: 1px solid #89c7ff38; border-radius: 9px; padding: 10px 15px; font-size: 14px; font-weight: 600; }
+  button[aria-pressed="true"] { background: var(--ice); color: #091421; }
+  button:hover, a:hover { border-color: var(--ice); }
+  :is(button,a):focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+  .projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .projects a { color: inherit; display: grid; border: 1px solid #89c7ff38; border-radius: 18px; background: #111a24; overflow: hidden; }
+  .projects a:hover, .projects a:focus-visible { border-color: var(--ice); background: #142130; }
+  .copy { display: flex; flex-direction: column; padding: clamp(21px,2vw,30px); }
+  .label, .tags, text { font: 14px/1.4 'Cascadia Code',Consolas,monospace; color: var(--ice); }
+  .label i { font-size: 21px; }
+  h3 { margin: 16px 0 10px; font-size: clamp(20px,1.6vw,23px); font-weight: 600; letter-spacing: -.025em; }
+  p { font: 400 16px/1.6 'Open Sans',sans-serif; margin: 0 0 20px; }
+  .tags { margin-top: auto; gap: 7px; }
+  .tags span { background: #1a2c3e; border-radius: 6px; padding: 4px 9px; color: #aed8ff; }
+  .open { margin-top: 24px; color: var(--ice); font-weight: 600; font-size: 15px; }
+  .featured { grid-column: 1/-1; grid-template-columns: 1.15fr 1fr; }
+  .featured h3 { font-size: 30px; }
+  .flow { display: grid; place-items: center; color: var(--ice); background: radial-gradient(#89c7ff26 1px,transparent 1px) center/16px 16px,#122132; padding: 24px; }
+  svg { width: min(100%,410px); }
+  text { stroke: none; fill: #bedfff; text-anchor: middle; }
+  @media(min-width:992px) { #portfolio { margin-left: -100px; padding-left: max(128px,10vw); } }
+  @media(max-width:1100px) { .projects { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:740px) {
+    .projects,.featured { grid-template-columns: 1fr; }
+    .flow { grid-row: 1; padding: 16px; }
+    button { padding: 10px; }
+    .filters { gap: 6px; }
+    .heading { margin-bottom: 22px; }
+  }
+</style>

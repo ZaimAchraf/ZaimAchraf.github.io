@@ -2,35 +2,124 @@
 import { articles } from '../data/site';
 ---
 
-<section id="articles" class="services">
-  <div class="container" data-aos="fade-up">
-    <div class="section-title">
-      <h2>Articles</h2>
-      <p>
-        This section features the latest articles I've written on Medium about various computer science topics.
-        Each piece highlights my passion for sharing knowledge, simplifying complex concepts,
-        and exploring practical applications in technology. <br />
-        For more articles, visit my profile: <a href="https://medium.com/@achraf.zaime" target="_blank" rel="noopener noreferrer">Achraf Zaim</a>.
-      </p>
+<section id="articles" aria-labelledby="articles-heading">
+  <div class="writing">
+    <div class="heading">
+      <h2 id="articles-heading"><span aria-hidden="true">&gt;_</span> Articles</h2>
+      <a href="https://medium.com/@achraf.zaime" target="_blank" rel="noopener noreferrer">
+        All articles on Medium <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+      </a>
     </div>
-
-    <div class="row">
-      {
-        articles.map((article, index) => (
-          <div class="col-lg-4 col-md-6 mb-3 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay={100 * (index + 1)}>
-            <div class:list={['icon-box', article.iconClass]}>
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,521.0016835830174C376.1290562159157,517.8887921683347,466.0731472004068,529.7835943286574,510.70327084640275,468.03025145048787C554.3714126377745,407.6079735673963,508.03601936045806,328.9844924480964,491.2728898941984,256.3432110539036C474.5976632858925,184.082847569629,479.9380746630129,96.60480741107993,416.23090153303,58.64404602377083C348.86323505073057,18.502131276798302,261.93793281208167,40.57373210992963,193.5410806939664,78.93577620505333C130.42746243093433,114.334589627462,98.30271207620316,179.96522072025542,76.75703585869454,249.04625023123273C51.97151888228291,328.5150500222984,13.704378332031375,421.85034740162234,66.52175969318436,486.19268352777647C119.04800174914682,550.1803526380478,217.28368757567262,524.383925680826,300,521.0016835830174"></path>
-                </svg>
-                <i class="bi bi-journal-text"></i>
-              </div>
-              <h4><a href={article.href} target="_blank" rel="noopener noreferrer">{article.title}</a></h4>
-              <p>{article.description}</p>
-            </div>
+    <div class="articles-grid">
+      {articles.map(({ title, href, description, diagram }) => (
+        <article>
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 260 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              {diagram === 'stream' && (
+                <>
+                  <path d="M20 24H238l-6 -6m6 6 -6 6M20 76H238l-6 -6m6 6 -6 6" />
+                  {[44, 84, 124, 164, 204].map((x,i) => (
+                    <g>
+                      <path d={`M${x} 36v28`} stroke-dasharray="2 5" opacity=".42" />
+                      <circle cx={x} cy="24" r="6" fill={i%2 ? '#152638' : 'currentColor'} />
+                      {i%2 === 0 && <circle cx={x} cy="76" r="6" fill="currentColor" />}
+                    </g>
+                  ))}
+                </>
+              )}
+              {diagram === 'tree' && (
+                <>
+                  <path d="M130 14L70 50 40 86M70 50l30 36M130 14l60 36 -30 36M190 50l30 36" opacity=".5" />
+                  <path d="M130 14L70 50l30 36" stroke-width="2.5" />
+                  {[[130,14],[70,50],[100,86],[40,86],[190,50],[160,86],[220,86]].map(([x,y],i) => (
+                    <circle cx={x} cy={y} r="6" fill={i<3 ? 'currentColor' : '#142334'} />
+                  ))}
+                </>
+              )}
+              {diagram === 'window' && (
+                <>
+                  <rect x="64" y="28" width="102" height="44" rx="7" fill="#89c7ff20" />
+                  {[3,1,4,1,5,9,2,6].map((value,i) => (
+                    <g transform={`translate(${25+i*30},50)`}>
+                      <rect x="-13" y="-14" width="26" height="28" rx="4" opacity=".35" />
+                      <text y="5" text-anchor="middle" font-family="monospace" font-size="15" stroke="none" fill="currentColor">{value}</text>
+                    </g>
+                  ))}
+                  <path d="M85 9v12l-5 -5m5 5 5 -5M145 91V79l-5 5m5 -5 5 5" />
+                </>
+              )}
+            </svg>
           </div>
-        ))
-      }
+          <div class="copy">
+            <h3><a href={href} target="_blank" rel="noopener noreferrer">{title}</a></h3>
+            <p>{description}</p>
+            <span class="read" aria-hidden="true">Read on Medium <i class="bi bi-arrow-up-right"></i></span>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
+
+<style>
+  #articles {
+    --ice: #89c7ff;
+    background: radial-gradient(ellipse at 80% 35%, #112337, transparent 56%), #0c1015;
+    border-top: 1px solid #89c7ff26;
+    padding-inline: 6vw;
+  }
+  .writing { max-width: 1160px; margin: auto; }
+  .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+  h2 {
+    font: 700 clamp(34px, 4vw, 52px)/1.15 'Poppins', sans-serif;
+    letter-spacing: -.04em;
+    color: #f7faff;
+    margin: 0;
+  }
+  h2 span { font: 500 .68em 'Cascadia Code', Consolas, monospace; color: var(--ice); }
+  .heading a, .read { color: var(--ice); display: inline-flex; gap: 9px; align-items: center; font-weight: 600; }
+  .heading a { min-height: 44px; }
+  .heading a:hover, .heading a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 4px; }
+  .articles-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2vw,28px); }
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #111a24;
+    border: 1px solid #89c7ff38;
+  }
+  .illustration {
+    display: grid;
+    place-items: center;
+    color: var(--ice);
+    background: radial-gradient(#89c7ff29 1px, transparent 1px) center / 15px 15px, #142334;
+    border-bottom: 1px solid #89c7ff24;
+    padding: 22px 12px;
+  }
+  svg { width: min(100%,260px); }
+  .copy { padding: clamp(20px,2vw,28px); display: flex; flex: 1; flex-direction: column; }
+  h3 { font: 600 clamp(20px,1.65vw,24px)/1.32 'Poppins',sans-serif; letter-spacing: -.025em; margin: 0 0 14px; }
+  h3 a { color: #f7faff; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  p { color: #b5c3d2; font: 400 16px/1.65 'Open Sans',sans-serif; margin: 0 0 26px; }
+  .read { margin-top: auto; font-size: 15px; }
+  article:hover, article:focus-within { border-color: var(--ice); background: #142130; }
+  article:hover h3 a, article:focus-within h3 a { color: var(--ice); }
+  @media (min-width: 992px) {
+    #articles { margin-left: -100px; padding-left: max(128px,10vw); }
+  }
+  @media (max-width: 920px) {
+    .writing { max-width: 650px; }
+    .articles-grid { grid-template-columns: 1fr; }
+    article { flex-direction: row; }
+    .illustration { width: 38%; border: 0; }
+  }
+  @media (max-width: 580px) {
+    .heading { gap: 4px; margin-bottom: 20px; }
+    article { flex-direction: column; }
+    .illustration { width: 100%; padding: 16px; }
+    p { margin-bottom: 18px; }
+  }
+</style>

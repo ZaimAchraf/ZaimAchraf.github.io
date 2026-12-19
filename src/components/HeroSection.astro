@@ -2,31 +2,134 @@
 import { socialLinks } from '../data/site';
 ---
 
-<section id="hero" class="d-flex flex-column justify-content-center">
-  <div class="container" data-aos="zoom-in" data-aos-delay="100" style="max-width: none;">
-    <div class="hero-layout">
-      <div class="hero-card">
-        <span class="hero-badge">Technical Referent • Java Fullstack Developer</span>
-        <h1>Zaim Achraf</h1>
-        <p class="hero-role">I'm <span class="typed" data-typed-items="Technical Referent, JAVA Fullstack Developer"></span></p>
-        <p class="hero-lead">
-          I design and deliver reliable web platforms with a strong focus on fullstack Java development,
-          technical leadership, and pragmatic execution.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary scrollto">View Projects</a>
-          <a href="#contact" class="btn btn-outline scrollto">Contact Me</a>
-        </div>
-        <div class="social-links hero-social">
-          {
-            socialLinks.map((link) => (
-              <a href={link.href} class={link.className} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-                <i class={link.icon}></i>
-              </a>
-            ))
-          }
-        </div>
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <div class="hero-role"><span aria-hidden="true">&gt;_</span> Java Technical Referent</div>
+      <h1 id="hero-title">Achraf Zaim</h1>
+      <p class="hero-focus">Backend <span>•</span> AI <span>•</span> Automation</p>
+      <p class="hero-lead">I build Java applications for complex billing systems and use Python and AI to automate testing and incident analysis.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="scrollto">View Projects <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+        <a href="#contact" class="scrollto">Contact Me</a>
       </div>
+      <div class="hero-social">
+        {socialLinks.map((link) => (
+          <a href={link.href} class={link.className} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+            <i class={link.icon} aria-hidden="true"></i>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <img src="/assets/img/achraf-960.webp"
+        srcset="/assets/img/achraf-512.webp 512w, /assets/img/achraf-960.webp 960w"
+        sizes="(max-width: 760px) min(54vw, 245px), 465px"
+        alt="Achraf Zaim" width="960" height="960" fetchpriority="high" />
     </div>
   </div>
 </section>
+
+<style>
+  #hero {
+    --ice: #89c7ff;
+    --mono: 'Cascadia Code', Consolas, monospace;
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    height: auto;
+    padding: 70px 6vw 70px max(116px, 10vw);
+    isolation: isolate;
+    background: radial-gradient(ellipse at 78% 50%, #152a3e 0%, transparent 52%), #0c1015;
+    text-align: left;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(#8dcaff44 1px, transparent 1.3px) 0 0 / 23px 23px;
+    mask-image: linear-gradient(115deg, #0006, transparent 32%, transparent 48%, black);
+  }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 5vw;
+    align-items: center;
+    width: min(100%, 1210px);
+    margin: auto;
+  }
+  .hero-role, #hero .hero-focus {
+    font: 500 clamp(16px, 1.65vw, 23px)/1.45 var(--mono);
+    color: var(--ice);
+  }
+  .hero-role span { margin-right: .4em; font-weight: bold; }
+  #hero h1 {
+    font: 700 clamp(48px, 5.85vw, 86px)/1.1 'Poppins', sans-serif;
+    letter-spacing: -.05em;
+    color: #f7faff;
+    margin: 18px 0 12px;
+  }
+  #hero h1::after {
+    content: '';
+    display: inline-block;
+    width: .15em;
+    height: .78em;
+    margin-left: .12em;
+    background: var(--ice);
+    vertical-align: -.04em;
+  }
+  #hero .hero-focus { margin: 0; color: #e0ebf7; }
+  #hero .hero-focus span { color: var(--ice); }
+  #hero .hero-lead {
+    max-width: 48ch;
+    font: 400 clamp(16px, 1.28vw, 19px)/1.7 'Open Sans', sans-serif;
+    color: #b5c3d2;
+    margin: 22px 0 30px;
+  }
+  .hero-portrait {
+    position: relative;
+    width: min(100%, 465px);
+    justify-self: center;
+  }
+  .hero-portrait::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border: 1px solid #89c7ff65;
+    border-radius: 50%;
+  }
+  .hero-portrait img { display: block; width: 100%; height: auto; border-radius: 50%; }
+  .hero-actions, .hero-social { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 650;
+    padding: 14px 22px;
+    border-radius: 9px;
+    border: 1px solid #52647a;
+    color: #f7faff;
+  }
+  .hero-actions a:first-child { color: #091421; background: var(--ice); border-color: var(--ice); }
+  .hero-actions a:hover { background: #e4f3ff; color: #091421; }
+  .hero-social { margin: 26px 0 0 -8px; gap: 10px; }
+  .hero-social a { display: grid; place-items: center; width: 42px; height: 42px; color: #b5c3d2; font-size: 23px; }
+  .hero-social a:hover { color: var(--ice); }
+  #hero a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  @media (max-width: 991px) {
+    #hero { padding: 80px 6vw 60px; }
+  }
+  @media (max-width: 760px) {
+    #hero { padding: 64px 20px 32px; text-align: center; }
+    .hero-layout { grid-template-columns: 1fr; gap: 36px; }
+    .hero-portrait { grid-row: 1; width: min(54vw, 245px); }
+    .hero-portrait::before { inset: -9px; }
+    #hero h1 { margin: 12px 0; font-size: clamp(36px, 11vw, 56px); }
+    #hero .hero-lead { margin: 16px auto 22px; font-size: 15px; }
+    .hero-actions, .hero-social { justify-content: center; gap: 10px; }
+    .hero-actions a { font-size: 14px; padding: 12px 14px; gap: 6px; }
+    .hero-social { margin: 16px 0 0; }
+  }
+</style>

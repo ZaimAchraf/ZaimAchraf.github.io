@@ -8,6 +8,8 @@ type Props = {
 };
 
 const { title = siteMeta.title, description = siteMeta.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(siteMeta.image, Astro.site);
 ---
 
 <!DOCTYPE html>
@@ -17,18 +19,32 @@ const { title = siteMeta.title, description = siteMeta.description } = Astro.pro
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={siteMeta.keywords} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content="Achraf Zaim" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Achraf Zaim" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage.href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={siteMeta.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage.href} />
+    <meta name="twitter:image:alt" content={siteMeta.imageAlt} />
     <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/assets/img/apple-touch.png" />
-    <link rel="preload" as="image" href="/assets/img/new_bg.jpg" fetchpriority="high" />
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet" />
     <link href="/assets/vendor/aos/aos.css" rel="stylesheet" />
     <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
     <link href="/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
-    <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
     <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
-    <link href="/assets/css/style.css" rel="stylesheet" />
+    <link href="/assets/css/style.css?v=20261219-2" rel="stylesheet" />
     <style>
       .info {
         justify-content: start !important;
@@ -43,10 +59,7 @@ const { title = siteMeta.title, description = siteMeta.description } = Astro.pro
     <slot />
     <script is:inline src="/assets/vendor/aos/aos.js"></script>
     <script is:inline src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script is:inline src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
-    <script is:inline src="/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
     <script is:inline src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script is:inline src="/assets/vendor/typed.js/typed.min.js"></script>
     <script is:inline src="/assets/js/main.js"></script>
   </body>
 </html>

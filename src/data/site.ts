@@ -15,7 +15,7 @@ export type Article = {
   title: string;
   href: string;
   description: string;
-  iconClass: string;
+  diagram: 'stream' | 'tree' | 'window';
 };
 
 export type Skill = {
@@ -40,6 +40,7 @@ export type ResumeEntry = {
 };
 
 export type PortfolioMedia =
+  | { type: 'migration' }
   | { type: 'images'; items: string[] }
   | { type: 'document'; src: string; title: string };
 
@@ -49,10 +50,10 @@ export type PortfolioProject = {
   cardTitle: string;
   summary: string;
   category: 'client' | 'starter' | 'showcase';
-  stack: string;
-  client: string;
-  date: string;
-  cardImage: string;
+  stack: string[];
+  kind: string;
+  icon: string;
+  date?: string;
   description: string;
   projectUrl?: string;
   projectUrlLabel?: string;
@@ -60,10 +61,10 @@ export type PortfolioProject = {
 };
 
 export const siteMeta = {
-  title: 'Portfolio - Zaim Achraf',
-  description:
-    'Portfolio of Zaim Achraf, Technical Referent and Java Fullstack Developer.',
-  keywords: 'portfolio, java, spring boot, fullstack, technical referent',
+  title: 'Achraf Zaim | Java Backend, AI & Automation',
+  description: 'Java Technical Referent in Casablanca. Explore my work with Spring Boot, Oracle, Python automation and AI agents for testing and incident analysis.',
+  image: '/assets/img/achraf-zaim-og.jpg',
+  imageAlt: 'Achraf Zaim, Java Technical Referent — Java Backend, AI and Automation',
 };
 
 export const navItems: NavItem[] = [
@@ -71,6 +72,7 @@ export const navItems: NavItem[] = [
   { id: 'about', label: 'About', icon: 'bx bx-user' },
   { id: 'articles', label: 'Articles', icon: 'bi bi-journal-text' },
   { id: 'resume', label: 'Resume', icon: 'bx bx-file-blank' },
+  { id: 'skills', label: 'Skills', icon: 'bi bi-code-slash' },
   { id: 'portfolio', label: 'Portfolio', icon: 'bx bx-book-content' },
   { id: 'contact', label: 'Contact', icon: 'bx bx-envelope' },
 ];
@@ -106,131 +108,208 @@ export const articles: Article[] = [
     title: 'Reactive Programming in Java',
     href: 'https://medium.com/@achraf.zaime/reacxtive-programming-in-java-6bef5eb50b75',
     description:
-      'This article delves into the core concepts of reactive programming, its benefits in handling modern application requirements, and practical implementation in Java using libraries like Project Reactor and RxJava.',
-    iconClass: 'iconbox-blue',
+      'How Project Reactor and RxJava handle asynchronous streams of data in Java.',
+    diagram: 'stream',
   },
   {
-    title: 'Unlocking Problem Solving : Backtracking and Dynamic Programming',
+    title: 'Backtracking and Dynamic Programming',
     href: 'https://medium.com/@achraf.zaime/unlocking-problem-solving-backtracking-and-dynamic-programming-eda552297d84',
     description:
-      'This article breaks down the core principles of backtracking and dynamic programming, highlights their differences, and showcases practical examples to demonstrate their effective application in optimizing solutions within computer science.',
-    iconClass: 'iconbox-orange',
+      'When to explore possible solutions by backtracking and when to reuse earlier results.',
+    diagram: 'tree',
   },
   {
-    title: 'Unlocking Problem Solving II : Sliding windows & Two pointers Algorithms',
+    title: 'Sliding Windows and Two Pointers',
     href: 'https://medium.com/@achraf.zaime/unlocking-problem-solving-ii-sliding-windows-two-pointers-algorithms-0791fd6cba57',
     description:
-      'This article explores the Sliding Window and Two Pointers algorithms, breaking down their core principles and demonstrating their effectiveness in solving complex problems efficiently. Practical examples illustrate how these techniques can be applied in various scenarios within computer science.',
-    iconClass: 'iconbox-pink',
+      'How moving the boundaries of a window can save repeated passes over an array.',
+    diagram: 'window',
   },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Backend',
-    description: 'Building reliable server-side applications and business features.',
-    icon: 'bi bi-hdd-stack',
-    items: ['Java', 'JEE', 'Spring Boot', 'REST APIs', 'Microservices'],
+    title: 'Java & Backend',
+    description: 'I build billing features and batch jobs for a fuel card platform.',
+    icon: 'bi bi-code-slash',
+    items: ['Java 21', 'Spring Core', 'Spring Batch', 'Hibernate', 'Struts'],
   },
   {
-    title: 'Frontend',
-    description: 'Creating clean interfaces and integrating frontend features with backend services.',
-    icon: 'bi bi-window-stack',
-    items: ['Angular', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Sass', 'Bootstrap'],
+    title: 'Technical Leadership',
+    description: 'I turn business needs into technical designs and help developers resolve production issues.',
+    icon: 'bi bi-people',
+    items: ['Impact analysis', 'Estimation', 'Code review', 'Mentoring'],
   },
   {
-    title: 'Data & Persistence',
-    description: 'Designing and working with application data layers and storage.',
+    title: 'AI & Automation',
+    description: 'I automate regression tests and build agents to help developers investigate failed jobs.',
+    icon: 'bi bi-cpu',
+    items: ['Python', 'GitHub Copilot', 'Custom agents', 'Control-M', 'ServiceNow'],
+  },
+  {
+    title: 'Application Modernization',
+    description: 'I helped rebuild a Perl monitoring platform with Spring Boot and Angular.',
+    icon: 'bi bi-layers',
+    items: ['Spring Boot', 'Angular', 'Spring Security', 'Microsoft Entra ID', 'Quartz', 'Redis'],
+  },
+  {
+    title: 'Database Engineering',
+    description: 'I tune Oracle queries and introduced version control for database changes.',
     icon: 'bi bi-server',
-    items: ['SQL', 'PL/SQL', 'Database Design', 'Redis', 'MongoDB'],
+    items: ['Oracle Database', 'SQL tuning', 'SQLcl Projects', 'Git'],
   },
   {
-    title: 'Delivery & Tools',
-    description: 'Supporting team delivery, collaboration, and deployment workflows.',
-    icon: 'bi bi-gear-wide-connected',
-    items: ['Git', 'GitHub', 'Docker', 'Jenkins', 'Scrum'],
-  },
-  {
-    title: 'Quality & Maintenance',
-    description: 'Keeping codebases maintainable, debuggable, and production-ready.',
+    title: 'Testing & Delivery',
+    description: 'I write automated tests and built a CI pipeline to validate full and partial database deployments.',
     icon: 'bi bi-shield-check',
-    items: ['Testing', 'Debugging', 'Refactoring', 'Production Support', 'Code Maintenance'],
-  },
-  {
-    title: 'Additional Stack',
-    description: 'Complementary technologies used when the project context requires them.',
-    icon: 'bi bi-plus-square',
-    items: ['React', 'PHP', 'Laravel'],
+    items: ['JUnit', 'Mockito', 'SonarQube', 'Maven', 'Jenkins', 'GitHub Actions', 'Docker'],
   },
 ];
 
 export const education: ResumeEntry[] = [
   {
-    title: 'Master of Data Science & Intelligent Systems',
-    period: '2021 - 2023',
-    organization: 'Faculty of Science and Technology of Fes',
+    title: 'Master’s in Data Science and Intelligent Systems',
+    period: '2021 – 2023',
+    organization: 'Faculty of Science and Technology, Fez',
   },
   {
-    title: 'Bachelor\'s Degree in Computer Science',
-    period: '2020 - 2021',
-    organization: 'Faculty of Science and Technology of Fes',
+    title: 'Bachelor’s in Computer Science',
+    period: '2020 – 2021',
+    organization: 'Faculty of Science and Technology, Fez',
   },
   {
     title: 'DEUST in Mathematics, Computer Science and Physics',
-    period: '2018 - 2020',
-    organization: 'Faculty of Science and Technology of Fes',
+    period: '2018 – 2020',
+    organization: 'Faculty of Science and Technology, Fez',
   },
 ];
 
 export const experience: ResumeEntry[] = [
   {
-    title: 'Technical Referent (Full Time)',
-    period: 'September 2024 - Today',
-    organization: 'CGI Solutions And Technologies',
+    title: 'Java Technical Referent',
+    period: 'Sep 2024 – Present',
+    organization: 'CGI',
     details: [
-      'Led technical resolution for a money card management application built with Java, Spring, and Struts.',
-      'Reviewed team deliveries to ensure code quality and compliance with project standards.',
-      'Coordinated integration and production deployments while supporting the team on complex issues.',
+      'Design billing features for a fuel card platform, estimate development effort and implement business rules with Java 21 and Spring Batch.',
+      'Review code, mentor developers and coordinate releases. Help teams resolve critical production incidents and optimize Oracle queries.',
+      'Use Python to automate billing regression tests, monitor Control-M jobs and create ServiceNow incidents.',
+      'Built custom GitHub Copilot agents for incident analysis, technical planning, code reviews and unit testing.',
     ],
   },
   {
-    title: 'Java/JEE Fullstack Developer (Full Time)',
-    period: 'February 2023 - September 2024',
-    organization: 'CGI Solutions And Technologies',
+    title: 'IT Consultant · Java Software Engineer',
+    period: 'Aug 2023 – Aug 2024',
+    organization: 'CGI',
     details: [
-      'Developed and maintained backend features for CardPro using Java, Spring, Struts, and Oracle.',
+      'Maintained and extended a Perl/Catalyst monitoring platform, then helped rebuild it with Java 21, Spring Boot and Angular. The new platform used Oracle, Redis, Spring Security, Quartz and Docker.',
+      'Developed and maintained fuel card features with Java, Spring, Struts, Hibernate and Oracle. Fixed defects and optimized SQL queries.',
+      'Contributed to upgrades of Red Hat Enterprise Linux, Apache HTTP Server, Perl and JavaScript libraries, and helped migrate authentication from DigitalPass to Microsoft Entra ID.',
+      'Proposed and implemented version control for Oracle database objects using SQLcl Projects and Git. Built a GitHub Actions pipeline to validate full and partial deployments and documented the release process for developers.',
     ],
   },
   {
-    title: 'Freelance Fullstack Developer',
-    period: 'April 2020 - Today',
-    organization: 'Multiple clients and independent projects',
+    title: 'Java/JEE Software Engineer Intern',
+    period: 'Feb 2023 – Jul 2023',
+    organization: 'CGI',
     details: [
-      'Delivered fullstack web projects for clients, including feature development, bug fixing, maintenance, and deployment support.',
+      'Implemented business rules and fixed defects using Spring, Struts, Hibernate and Oracle. Joined the team full-time after my final-year internship.',
+    ],
+  },
+  {
+    title: 'Full-Stack Developer Intern',
+    period: 'Mar 2021 – Jul 2021',
+    organization: 'LSIA Laboratory · FST Fez',
+    details: [
+      'Built a Laravel and MySQL portal to manage researcher profiles, generate CVs and publish the laboratory’s research.',
     ],
   },
 ];
 
+
 export const portfolioFilters = [
-  { label: 'All', value: '*' },
-  { label: 'Client Applications', value: '.filter-client' },
-  { label: 'Technical Showcase', value: '.filter-showcase' },
-  { label: 'Engineering Starters', value: '.filter-starter' },
+  { label: 'All', value: 'all' },
+  { label: 'Applications', value: 'client' },
+  { label: 'Personal', value: 'showcase' },
+  { label: 'Starters', value: 'starter' },
 ] as const;
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    slug: 'binwatcher',
+    title: 'BinWatcher',
+    cardTitle: 'BinWatcher',
+    category: 'showcase',
+    kind: 'Personal project',
+    icon: 'diagram-3',
+    stack: ['Java 17', 'Spring Boot', 'Apache Kafka', 'Spring Cloud', 'MongoDB', 'Docker', 'ELK'],
+    summary: 'A waste collection simulation that routes fill alerts to the nearest available driver through six Java microservices.',
+    description: 'I designed BinWatcher to learn event-driven architecture. Simulated sensors publish fill levels to Kafka. When a bin reaches its threshold, the assignment service finds the closest available driver and triggers an email notification. I used OpenFeign for direct service calls and Docker Compose to run the system locally.',
+    date: '2025',
+    projectUrl: 'https://github.com/ZaimAchraf/BinWatcher',
+    projectUrlLabel: 'GitHub Repository',
+    media: {
+      type: 'images',
+      items: ['/assets/img/portfolio/BinWatcher.png'],
+    },
+  },
+  {
+    slug: 'ecosystem-monitoring-platform',
+    title: 'Ecosystem Monitoring Platform',
+    cardTitle: 'Monitoring Platform',
+    category: 'client',
+    kind: 'Enterprise application',
+    icon: 'activity',
+    stack: ['Java 21', 'Spring Boot', 'Angular', 'Oracle', 'Redis', 'Spring Security', 'Quartz', 'Docker'],
+    summary: 'Rebuilding a Perl monitoring platform with scheduled data collection, configurable dashboards and alerts.',
+    description: 'I maintained a Perl and Catalyst application and helped rebuild it with Java 21, Spring Boot and Angular. The team developed configurable dashboards, automated reports and alerts. I also contributed to the authentication migration from DigitalPass to Microsoft Entra ID.',
+    media: { type: 'migration' },
+  },
+  {
+    slug: 'springboot-starter',
+    title: 'Spring Boot Starter',
+    cardTitle: 'Spring Boot Starter',
+    category: 'starter',
+    kind: 'Backend starter',
+    icon: 'terminal',
+    stack: ['Spring Boot', 'JWT', 'PostgreSQL', 'Flyway', 'Docker', 'Maven'],
+    summary: 'A reusable Java backend with authentication, database migrations and a local Docker environment.',
+    description: 'I built this starter to avoid repeating the same setup for each Spring Boot project. It includes JWT authentication, Flyway migrations for PostgreSQL, file storage and a testing setup.',
+    date: '2025',
+    projectUrl: 'https://github.com/ZaimAchraf/SpringBootStarter',
+    projectUrlLabel: 'GitHub Repository',
+    media: {
+      type: 'images',
+      items: ['/assets/img/portfolio/SpringBootStarter.png'],
+    },
+  },
+  {
+    slug: 'autobody-repair',
+    title: 'AutoBody',
+    cardTitle: 'AutoBody',
+    category: 'client',
+    kind: 'Business application',
+    icon: 'tools',
+    stack: ['Spring Boot', 'Angular'],
+    summary: 'A repair shop workspace for managing appointments, invoices and stock.',
+    description: 'The application brings customer records, repair schedules and inventory together. Staff can issue invoices and review operational reports from the same workspace.',
+    date: 'July 2023',
+    media: {
+      type: 'document',
+      src: '/assets/Documents/Documentation_Fonctionnelle_Backoffice.pdf',
+      title: 'Documentation Fonctionnelle Backoffice',
+    },
+  },
+  {
     slug: 'mobdie-kids',
     title: 'Mobdie Kids',
     cardTitle: 'Mobdie Kids',
-    summary: 'Educational boxes, subscriptions, and e-learning platform',
     category: 'client',
-    stack: 'Web Application',
-    client: 'Mobdie Kids',
+    kind: 'Learning platform',
+    icon: 'book',
+    stack: ['Product catalog', 'Subscriptions', 'E-learning'],
+    summary: 'A subscription platform connecting educational kits with online activities for children.',
+    description: 'Parents manage subscriptions and children access learning activities in separate spaces. Administrators manage the catalog, educational content and partner workflows.',
     date: 'June 20, 2023',
-    cardImage: '/assets/img/portfolio/mobdie_1.png',
-    description:
-      'A multi-role web platform designed for an educational box business, combining product catalog management, subscriptions, parent and child spaces, e-learning content, gamification, partner workflows, and a configurable admin backoffice.',
     projectUrl: 'https://mobdie.ma',
     projectUrlLabel: 'Live Demo',
     media: {
@@ -243,118 +322,38 @@ export const portfolioProjects: PortfolioProject[] = [
     },
   },
   {
-    slug: 'ecosystem-monitoring-platform',
-    title: 'Ecosystem Monitoring Platform',
-    cardTitle: 'Monitoring Platform',
-    summary: 'Internal supervision, reporting, and alerting platform',
+    slug: 'Syndicat',
+    title: 'Syndicat Platform',
+    cardTitle: 'Syndicat Platform',
     category: 'client',
-    stack:
-      'Java 21, Spring Boot, Oracle DB, Redis, Angular, Docker, Spring Security, Quartz',
-    client: 'Confidential enterprise client',
-    date: 'Professional internal platform',
-      cardImage: '/assets/img/portfolio/Monitoring_1.png',
-      description:
-        'An internal platform built to supervise a client ecosystem by collecting data from multiple components through scheduled feeds, direct database access, SFTP file retrieval, and APIs. The platform turns that data into configurable dashboards, reports, and automated alerts, with pages, sections, widgets, tables, graphs, and alert rules all driven by database configuration. I also contribute to its maintenance, production support, and ongoing evolution.',
-      media: {
-      type: 'images',
-      items: [
-        '/assets/img/portfolio/Monitoring_1.png',
-        '/assets/img/portfolio/Monitoring_2.png',
-        '/assets/img/portfolio/Monitoring_3.png',
-      ],
-    },
-  },
-  {
-    slug: 'binwatcher',
-    title: 'BinWatcher',
-    cardTitle: 'BinWatcher',
-    summary: 'Smart waste management platform',
-    category: 'showcase',
-    stack: 'Spring Boot, Spring Cloud, Kafka, MongoDB, Docker, ELK',
-    client: 'Architecture and product case study',
-    date: '2025',
-    cardImage: '/assets/img/portfolio/BinWatcher.png',
-    description:
-      'A smart waste management platform built to monitor bin fill levels in real time, automate driver assignment, and improve collection efficiency through event-driven workflows.',
-    projectUrl: 'https://github.com/ZaimAchraf/BinWatcher',
-    projectUrlLabel: 'GitHub Repository',
+    kind: 'Business application',
+    icon: 'building',
+    stack: ['Laravel API', 'React', 'MySQL'],
+    summary: 'A shared workspace for condominium billing, resident requests and documents.',
+    description: 'Property managers generate monthly invoices, track payments and organize building records. Residents can submit requests, access shared documents and follow events on a common calendar.',
+    date: 'July 2023',
     media: {
-      type: 'images',
-      items: ['/assets/img/portfolio/BinWatcher.png'],
-    },
-  },
-  {
-    slug: 'springboot-starter',
-    title: 'Spring Boot Starter',
-    cardTitle: 'Spring Boot Starter',
-    summary: 'Reusable Spring Boot backend foundation',
-    category: 'starter',
-    stack: 'Spring Boot, JWT, Flyway, PostgreSQL, Docker, Maven',
-    client: 'Reusable engineering starter',
-    date: '2025',
-    cardImage: '/assets/img/portfolio/SpringBootStarter.png',
-    description:
-      'A reusable Spring Boot starter built to accelerate backend projects with secure authentication, database migrations, file storage, testing, and a Docker-based local environment.',
-    projectUrl: 'https://github.com/ZaimAchraf/SpringBootStarter',
-    projectUrlLabel: 'GitHub Repository',
-      media: {
-      type: 'images',
-      items: ['/assets/img/portfolio/SpringBootStarter.png'],
+      type: 'document',
+      src: '/assets/Documents/Syndicat.pdf',
+      title: 'Syndicat document',
     },
   },
   {
     slug: 'laravel-starter',
     title: 'Laravel Starter',
     cardTitle: 'Laravel Starter',
-    summary: 'Reusable Laravel application foundation',
     category: 'starter',
-    stack: 'Laravel 10, Jetstream, Fortify, Sanctum, MySQL, Docker',
-    client: 'Reusable engineering starter',
+    kind: 'Backend starter',
+    icon: 'layers',
+    stack: ['Laravel 10', 'MySQL', 'Docker', 'Jetstream', 'Fortify', 'Sanctum'],
+    summary: 'A Laravel starting point for applications with authentication and role-based permissions.',
+    description: 'The starter combines authentication, role-based access and a service layer with a Docker development environment and a foundation for automated tests.',
     date: '2025',
-    cardImage: '/assets/img/portfolio/LaravelStarter.png',
-    description:
-      'A reusable Laravel starter designed for faster project setup, with authentication, role-based authorization, clean service architecture, Docker support, and testing foundations.',
     projectUrl: 'https://github.com/ZaimAchraf/LaravelStarter',
     projectUrlLabel: 'GitHub Repository',
     media: {
       type: 'images',
       items: ['/assets/img/portfolio/LaravelStarter.png'],
-    },
-  },
-  {
-    slug: 'autobody-repair',
-    title: 'AutoBody',
-    cardTitle: 'AutoBody',
-    summary: 'Repair business management platform',
-    category: 'client',
-    stack: 'Spring Boot & Angular',
-    client: 'AutoBody & Repair',
-    date: 'July 2023',
-    cardImage: '/assets/img/portfolio/autobody_1.png',
-    description:
-      'A fullstack web platform built to streamline repair business operations, including client management, scheduling, invoicing, inventory tracking, and operational reporting.',
-    media: {
-      type: 'document',
-      src: '/assets/Documents/Documentation_Fonctionnelle_Backoffice.pdf',
-      title: 'Documentation Fonctionnelle Backoffice',
-    },
-  },
-  {
-    slug: 'Syndicat',
-    title: 'Syndicat Platform',
-    cardTitle: 'Syndicat Platform',
-    summary: 'Condominium management, billing, and resident communication',
-    category: 'client',
-    stack: 'Laravel API, React, MySQL',
-    client: 'Condominium management client',
-    date: 'July 2023',
-    cardImage: '/assets/img/portfolio/syndicat_1.png',
-    description:
-      'A multi-role web platform designed for condominium management, with dedicated spaces for administrators, syndic managers, and co-owners. It centralizes user and property management, monthly invoice generation and payment tracking, condominium documents and rules, internal messaging, complaints and work requests, and shared calendar events with notifications.',
-    media: {
-      type: 'document',
-      src: '/assets/Documents/Syndicat.pdf',
-      title: 'Syndicat document',
     },
   },
 ];

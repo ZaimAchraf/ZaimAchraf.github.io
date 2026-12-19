@@ -58,6 +58,7 @@
 
     navbarlinks.forEach((navbarlink) => {
       navbarlink.classList.remove('active')
+      navbarlink.removeAttribute('aria-current')
     })
 
     if (!currentTarget && navbarlinks.length) {
@@ -68,6 +69,7 @@
 
     if (currentLink) {
       currentLink.classList.add('active')
+      currentLink.setAttribute('aria-current', 'location')
     }
   }
   window.addEventListener('load', navbarlinksActive)
@@ -105,11 +107,23 @@
   /**
    * Mobile nav toggle
    */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('body').classList.toggle('mobile-nav-active')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
+  const menuButton = select('.mobile-nav-toggle')
+  const setMenuOpen = (open) => {
+    document.body.classList.toggle('mobile-nav-active', open)
+    menuButton.classList.toggle('bi-list', !open)
+    menuButton.classList.toggle('bi-x', open)
+    menuButton.setAttribute('aria-expanded', String(open))
+  }
+  if (menuButton) {
+    menuButton.addEventListener('click', () => setMenuOpen(!document.body.classList.contains('mobile-nav-active')))
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('mobile-nav-active')) {
+        setMenuOpen(false)
+        menuButton.focus()
+      }
+    })
+    window.matchMedia('(min-width: 992px)').addEventListener('change', () => setMenuOpen(false))
+  }
 
   /**
    * Scrool with ofset on links with a class name .scrollto
@@ -118,13 +132,7 @@
     if (select(this.hash)) {
       e.preventDefault()
 
-      let body = select('body')
-      if (body.classList.contains('mobile-nav-active')) {
-        body.classList.remove('mobile-nav-active')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
+      if (menuButton) setMenuOpen(false)
       scrollto(this.hash)
     }
   }, true)
@@ -168,62 +176,6 @@
       backDelay: 2000
     });
   }
-
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item'
-      });
-
-      let portfolioFilters = select('#portfolio-flters li', true);
-
-      on('click', '#portfolio-flters li', function(e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function(el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
-
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        portfolioIsotope.on('arrangeComplete', function() {
-          AOS.refresh()
-        });
-      }, true);
-    }
-
-  });
-
-  /**
-   * Initiate portfolio details lightbox 
-   */
-  const portfolioDetailsLightbox = GLightbox({
-    selector: '.portfolio-details-lightbox',
-    width: '90%',
-    height: '90vh'
-  });
-
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
 
   /**
    * Testimonials slider

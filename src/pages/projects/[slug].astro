@@ -1,5 +1,4 @@
 ---
-import Footer from '../../components/Footer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { portfolioProjects } from '../../data/site';
 
@@ -11,57 +10,60 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const media = project.media;
 ---
 
-<SiteLayout title={`${project.title} - Portfolio Details`} description={project.description}>
-  <main id="main">
-    <section id="portfolio-details" class="portfolio-details">
-      <div class="container">
-        <div class="row gy-4">
-          <div class="col-lg-8">
-            {
-              project.media.type === 'document' ? (
-                <iframe src={project.media.src} width="500" height="400" title={project.media.title}></iframe>
-              ) : (
-                <div class="portfolio-details-slider swiper">
-                  <div class="swiper-wrapper align-items-center">
-                    {project.media.items.map((image: string) => (
-                      <div class="swiper-slide">
-                        <img src={image} alt={project.title} loading="lazy" decoding="async" />
-                      </div>
-                    ))}
-                  </div>
-                  <div class="swiper-pagination"></div>
-                </div>
-              )
-            }
-          </div>
-
-          <div class="col-lg-4">
-            <div class="portfolio-info">
-              <h3>Project information</h3>
-              <ul>
-                <li><strong>Category</strong>: {project.stack}</li>
-                <li><strong>Client</strong>: {project.client}</li>
-                <li><strong>Project date</strong>: {project.date}</li>
-                {
-                  project.projectUrl && (
-                    <li>
-                      <strong>Project URL</strong>:{' '}
-                      <a href={project.projectUrl} target="_blank" rel="noopener noreferrer">{project.projectUrlLabel ?? project.projectUrl}</a>
-                    </li>
-                  )
-                }
-              </ul>
-            </div>
-            <div class="portfolio-description">
-              <p>{project.description}</p>
-            </div>
-          </div>
+<SiteLayout title={`${project.title} · Achraf Zaim`} description={project.description}>
+  <main class="project">
+    <div class="inner">
+      <a class="back" href="/#portfolio"><i class="bi bi-arrow-left" aria-hidden="true"></i> Portfolio</a>
+      <div class="meta">{project.kind}{project.date && ` · ${project.date}`}</div>
+      <h1>{project.title}</h1>
+      <p>{project.description}</p>
+      <ul aria-label="Technologies">{project.stack.map((tech: string) => <li>{tech}</li>)}</ul>
+      {project.projectUrl && <a class="action" href={project.projectUrl} target="_blank" rel="noopener noreferrer">{project.projectUrlLabel} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>}
+      {media.type === 'document' ? (
+        <>
+          <a class="action" href={media.src} target="_blank" rel="noopener noreferrer">Open documentation (PDF) <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <iframe src={media.src} title={media.title} loading="lazy"></iframe>
+        </>
+      ) : media.type === 'migration' ? (
+        <div class="migration">
+          <div><span>Original platform</span>Perl &amp; Catalyst</div>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          <div><span>Rebuilt platform</span>Java 21, Spring Boot &amp; Angular</div>
         </div>
-      </div>
-    </section>
+      ) : (
+        <div class="screens">
+          {media.items.map((image: string, index: number) => (
+            <a href={image} target="_blank" rel="noopener noreferrer">
+              <img src={image.replace(/\.png$/, '.webp')} decoding="async" alt={`${project.title} — open image ${index+1} at full size`} loading={index ? 'lazy' : 'eager'} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   </main>
-
-  <Footer />
 </SiteLayout>
+
+<style>
+  .project { background: radial-gradient(ellipse at 80% 15%,#14293d,transparent 50%),#0c1015; min-height: 100vh; padding: clamp(30px,5vw,72px) 6vw; color: #b5c3d2; }
+  .inner { max-width: 1040px; margin: auto; }
+  a { color: #89c7ff; font-weight: 600; }
+  a:hover { color: white; }
+  a:focus-visible { outline: 2px solid #89c7ff; outline-offset: 5px; }
+  .back,.action { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
+  .meta,li,.migration span { color: #aed8ff; font: 15px/1.5 'Cascadia Code',Consolas,monospace; }
+  .meta { margin: 44px 0 12px; }
+  h1 { font: 700 clamp(34px,5vw,58px)/1.15 'Poppins',sans-serif; color: #f7faff; letter-spacing: -.035em; }
+  p { max-width: 75ch; font-size: clamp(16px,1.35vw,19px); line-height: 1.75; margin: 24px 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  li { padding: 4px 10px; background: #1a2c3e; border-radius: 6px; }
+  .screens, .migration, iframe { margin-top: 32px; }
+  .screens { display: grid; gap: 24px; justify-items: center; }
+  img, iframe { width: 100%; border: 1px solid #89c7ff38; border-radius: 16px; }
+  iframe { height: 75vh; background: #111a24; }
+  .migration { display: flex; align-items: center; justify-content: space-around; gap: 20px; padding: 36px; background: #111a24; border: 1px solid #89c7ff38; border-radius: 18px; font-size: 20px; color: white; }
+  .migration span { display: block; margin-bottom: 8px; }
+  @media(max-width:680px) { .migration { flex-direction: column; text-align: center; padding: 22px; } .migration i { transform: rotate(90deg); } }
+</style>
