@@ -62,7 +62,7 @@ export type PortfolioProject = {
 
 export const siteMeta = {
   title: 'Achraf Zaim | Java Backend, AI & Automation',
-  description: 'Java Technical Referent in Casablanca. Explore my work with Spring Boot, Oracle, Python automation and AI agents for testing and incident analysis.',
+  description: 'Java/JEE software engineer and technical referent at CGI in Casablanca. Java and Spring development, Oracle performance tuning, production support and AI-assisted development.',
   image: '/assets/img/achraf-zaim-og.jpg',
   imageAlt: 'Achraf Zaim, Java Technical Referent — Java Backend, AI and Automation',
 };
@@ -130,7 +130,7 @@ export const articles: Article[] = [
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Java & Backend',
-    description: 'I build billing features and batch jobs for a fuel card platform.',
+    description: 'I develop and maintain business features and batch jobs with Java and Spring.',
     icon: 'bi bi-code-slash',
     items: ['Java 21', 'Spring Core', 'Spring Batch', 'Hibernate', 'Struts'],
   },
@@ -142,7 +142,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'AI & Automation',
-    description: 'I automate regression tests and build agents to help developers investigate failed jobs.',
+    description: 'I automate regression checks, monitor overnight jobs with agents and build GitHub Copilot agents for developers.',
     icon: 'bi bi-cpu',
     items: ['Python', 'GitHub Copilot', 'Custom agents', 'Control-M', 'ServiceNow'],
   },
@@ -190,10 +190,12 @@ export const experience: ResumeEntry[] = [
     period: 'Sep 2024 – Present',
     organization: 'CGI',
     details: [
-      'Design billing features for a fuel card platform, estimate development effort and implement business rules with Java 21 and Spring Batch.',
-      'Review code, mentor developers and coordinate releases. Help teams resolve critical production incidents and optimize Oracle queries.',
-      'Use Python to automate billing regression tests, monitor Control-M jobs and create ServiceNow incidents.',
-      'Built custom GitHub Copilot agents for incident analysis, technical planning, code reviews and unit testing.',
+      'Discuss business needs with the client, assess the impact of changes, estimate the work and develop features in Java and Spring.',
+      'Support developers through code reviews, follow releases into production and help resolve critical incidents.',
+      'Tune Java application performance and Oracle SQL queries. One batch job went from more than 37 hours to 10 minutes.',
+      'Build agents that monitor overnight batch jobs, analyze failures and generate a report to guide the application support team’s investigation.',
+      'Automate regression checks, cutting the time per validation cycle by 80%, from five days to one.',
+      'Create GitHub Copilot agents to help developers explore the codebase, plan and implement changes, review code and generate tests.',
     ],
   },
   {
@@ -201,8 +203,8 @@ export const experience: ResumeEntry[] = [
     period: 'Aug 2023 – Aug 2024',
     organization: 'CGI',
     details: [
-      'Maintained and extended a Perl/Catalyst monitoring platform, then helped rebuild it with Java 21, Spring Boot and Angular. The new platform used Oracle, Redis, Spring Security, Quartz and Docker.',
-      'Developed and maintained fuel card features with Java, Spring, Struts, Hibernate and Oracle. Fixed defects and optimized SQL queries.',
+      'On a separate assignment, maintained and extended a Perl/Catalyst monitoring platform and helped rebuild it with Java 21, Spring Boot and Angular. The new platform used Oracle, Redis, Spring Security, Quartz and Docker.',
+      'Developed and maintained features on the main business application with Java, Spring, Struts, Hibernate and Oracle. Fixed defects and optimized SQL queries.',
       'Contributed to upgrades of Red Hat Enterprise Linux, Apache HTTP Server, Perl and JavaScript libraries, and helped migrate authentication from DigitalPass to Microsoft Entra ID.',
       'Proposed and implemented version control for Oracle database objects using SQLcl Projects and Git. Built a GitHub Actions pipeline to validate full and partial deployments and documented the release process for developers.',
     ],
@@ -241,9 +243,9 @@ export const portfolioProjects: PortfolioProject[] = [
     category: 'showcase',
     kind: 'Personal project',
     icon: 'diagram-3',
-    stack: ['Java 17', 'Spring Boot', 'Apache Kafka', 'Spring Cloud', 'MongoDB', 'Docker', 'ELK'],
-    summary: 'A waste collection simulation that routes fill alerts to the nearest available driver through six Java microservices.',
-    description: 'I designed BinWatcher to learn event-driven architecture. Simulated sensors publish fill levels to Kafka. When a bin reaches its threshold, the assignment service finds the closest available driver and triggers an email notification. I used OpenFeign for direct service calls and Docker Compose to run the system locally.',
+    stack: ['Java 17', 'Spring Boot', 'Apache Kafka', 'OpenFeign', 'Consul', 'MongoDB', 'Docker Compose', 'ELK', 'JUnit 5', 'Mockito'],
+    summary: 'Six Java 17 and Spring Boot microservices simulate waste collection, from a bin alert to a driver assignment.',
+    description: 'I designed and built BinWatcher as a personal project to learn event-driven architecture. Simulated sensors publish fill levels to Kafka. When a bin reaches its threshold, the assignment service finds the closest available driver and triggers an email notification. The services communicate asynchronously through Kafka and use OpenFeign for direct calls. Docker Compose runs the local environment.',
     date: '2025',
     projectUrl: 'https://github.com/ZaimAchraf/BinWatcher',
     projectUrlLabel: 'GitHub Repository',
@@ -260,7 +262,7 @@ export const portfolioProjects: PortfolioProject[] = [
     kind: 'Enterprise application',
     icon: 'activity',
     stack: ['Java 21', 'Spring Boot', 'Angular', 'Oracle', 'Redis', 'Spring Security', 'Quartz', 'Docker'],
-    summary: 'Rebuilding a Perl monitoring platform with scheduled data collection, configurable dashboards and alerts.',
+    summary: 'Helped rebuild a Perl monitoring platform with scheduled data collection, configurable dashboards and alerts.',
     description: 'I maintained a Perl and Catalyst application and helped rebuild it with Java 21, Spring Boot and Angular. The team developed configurable dashboards, automated reports and alerts. I also contributed to the authentication migration from DigitalPass to Microsoft Entra ID.',
     media: { type: 'migration' },
   },
