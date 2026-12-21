@@ -37,6 +37,7 @@ export type ResumeEntry = {
   organization: string;
   description?: string;
   details?: string[];
+  topics?: { title: string; details: string[] }[];
 };
 
 export type PortfolioMedia =
@@ -186,35 +187,64 @@ export const education: ResumeEntry[] = [
 
 export const experience: ResumeEntry[] = [
   {
-    title: 'Java Technical Referent',
+    title: 'Technical Referent',
     period: 'Sep 2024 – Present',
     organization: 'CGI',
-    details: [
-      'Discuss business needs with the client, assess the impact of changes, estimate the work and develop features in Java and Spring.',
-      'Support developers through code reviews, follow releases into production and help resolve critical incidents.',
-      'Tune Java application performance and Oracle SQL queries. One batch job went from more than 37 hours to 10 minutes.',
-      'Build agents that monitor overnight batch jobs, analyze failures and generate a report to guide the application support team’s investigation.',
-      'Automate regression checks, cutting the time per validation cycle by 80%, from five days to one.',
-      'Create GitHub Copilot agents to help developers explore the codebase, plan and implement changes, review code and generate tests.',
+    description: 'Full-time. I provide technical guidance to the billing team on an enterprise fuel card platform and work with other teams on production support, automation and AI.',
+    topics: [
+      {
+        title: 'Technical leadership & software engineering',
+        details: [
+          'Analyze requirements with the client, assess the impact of changes, design solutions and estimate the work. Develop and maintain features with Java 21, Spring Batch, Hibernate and Oracle.',
+          'Review code, mentor developers and support technical decisions. Coordinate releases and work across teams to resolve critical production incidents.',
+          'Refactor legacy Java code and tune Oracle SQL queries. One batch job went from more than 37 hours to 10 minutes.',
+        ],
+      },
+      {
+        title: 'AI & automation',
+        details: [
+          'Use Python, Control-M and ServiceNow to automate overnight batch monitoring, incident handling and operational reporting. Diagnostic agents analyze logs and produce a report that helps the application support team investigate failed jobs.',
+          'Build GitHub Copilot agents for incident diagnosis and root cause investigation. For development, use a separate five-agent workflow for codebase exploration, planning, implementation, code review and test generation, with reusable skills and application-specific documentation.',
+          'Help automate functional regression checks for billing. The team cut the time per validation cycle by 80%, from five days to one.',
+        ],
+      },
     ],
   },
   {
-    title: 'IT Consultant · Java Software Engineer',
+    title: 'IT Consultant | Java Software Engineer',
     period: 'Aug 2023 – Aug 2024',
     organization: 'CGI',
-    details: [
-      'On a separate assignment, maintained and extended a Perl/Catalyst monitoring platform and helped rebuild it with Java 21, Spring Boot and Angular. The new platform used Oracle, Redis, Spring Security, Quartz and Docker.',
-      'Developed and maintained features on the main business application with Java, Spring, Struts, Hibernate and Oracle. Fixed defects and optimized SQL queries.',
-      'Contributed to upgrades of Red Hat Enterprise Linux, Apache HTTP Server, Perl and JavaScript libraries, and helped migrate authentication from DigitalPass to Microsoft Entra ID.',
-      'Proposed and implemented version control for Oracle database objects using SQLcl Projects and Git. Built a GitHub Actions pipeline to validate full and partial deployments and documented the release process for developers.',
+    description: 'Full-time. I continued developing the fuel card application and contributed to a separate monitoring platform modernization project.',
+    topics: [
+      {
+        title: 'Backend development',
+        details: [
+          'Implemented business rules and improved billing processes using Java, Spring, Struts, Hibernate and Oracle. Investigated functional and technical issues, fixed defects and optimized SQL queries.',
+        ],
+      },
+      {
+        title: 'Monitoring platform modernization',
+        details: [
+          'Maintained a Perl/Catalyst monitoring platform and helped rebuild it with Java 21, Spring Boot and Angular. Developed configurable dashboards, scheduled data collection, automated reports and alerts with the team.',
+          'Worked with Oracle, Redis, Spring Security, Quartz and Docker. Helped migrate authentication from DigitalPass to Microsoft Entra ID and contributed to upgrades of Red Hat Enterprise Linux, Apache HTTP Server, Perl and JavaScript libraries.',
+        ],
+      },
+      {
+        title: 'Database DevOps',
+        details: [
+          'Introduced Oracle SQLcl Projects and Git to track database changes. Built a GitHub Actions pipeline to validate both full and incremental deployments.',
+          'Standardized and automated production database deployments, eliminating manual script execution. Documented the release process and helped developers adopt it.',
+        ],
+      },
     ],
   },
   {
-    title: 'Java/JEE Software Engineer Intern',
+    title: 'Intern JAVA/JEE',
     period: 'Feb 2023 – Jul 2023',
     organization: 'CGI',
+    description: 'Final-year internship in Fez, Morocco.',
     details: [
-      'Implemented business rules and fixed defects using Spring, Struts, Hibernate and Oracle. Joined the team full-time after my final-year internship.',
+      'Implemented business rules and fixed defects using Spring, Struts, Hibernate and Oracle. Joined the team full-time after the internship.',
     ],
   },
   {

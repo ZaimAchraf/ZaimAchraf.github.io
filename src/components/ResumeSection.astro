@@ -16,7 +16,14 @@ import { education, experience } from '../data/site';
                 <span>{role.period}</span>
               </div>
               <h4>{role.title}</h4>
-              <ul>{role.details?.map((detail) => <li>{detail}</li>)}</ul>
+              {role.description && <p class="role-summary">{role.description}</p>}
+              {role.details && <ul>{role.details.map((detail) => <li>{detail}</li>)}</ul>}
+              {role.topics?.map((topic) => (
+                <div class="role-topic">
+                  <h5>{topic.title}</h5>
+                  <ul>{topic.details.map((detail) => <li>{detail}</li>)}</ul>
+                </div>
+              ))}
             </li>
           ))}
         </ol>
@@ -75,6 +82,9 @@ import { education, experience } from '../data/site';
   .meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 14px; }
   .meta span, .degree span { font: 400 14px/1.5 'Cascadia Code', Consolas, monospace; }
   h4 { font-size: clamp(19px,1.6vw,23px); line-height: 1.35; font-weight: 600; margin: 6px 0 10px; }
+  .role-summary { margin: 0 0 12px; }
+  .role-topic + .role-topic { margin-top: 16px; }
+  .role-topic h5 { margin: 0 0 4px; color: #e0ebf7; font: 600 1em/1.5 'Open Sans', sans-serif; }
   ul { padding-left: 18px; margin: 0; }
   ul li { padding-left: 3px; }
   ul li + li { margin-top: 8px; }
